@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The series are formal over $\\mathbb{Q}$. The sequence starts at index $1$ and $a(1)=1$.",
+      "id": "normalization",
+      "lean_fragment": "def A396846GeneratingEquation (b : ℕ → ℚ) (h : PowerSeries ℚ) : Prop :=\n  b 0 = 0 ∧ b 1 = 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\sum_{n\\ge 1}\\frac{a(n)}{n}x^n\n=\\log\\!\\left(1+x+\\sum_{n\\ge 2}\\frac{4n}{4n^2-1}\\,a(n)x^n\\right).\n$$",
+      "id": "logarithm-argument",
+      "lean_fragment": "PowerSeries.coeff 0 h = 1 ∧ PowerSeries.coeff 1 h = 1 ∧\n  (∀ n : ℕ, 2 ≤ n → PowerSeries.coeff n h =\n    (4 * n : ℚ) / (4 * (n : ℚ) ^ 2 - 1) * b n) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In Lean, $H$ denotes the argument of the formal logarithm and $B(x)=\\sum_{n\\ge 1}a(n)x^n$. The target uses the equivalent identity $BH=xH^\\prime$ with the displayed coefficients of $H$ and sets $a(0)=0$.",
+      "id": "formal-identity",
+      "lean_fragment": "PowerSeries.mk b * h = PowerSeries.X * PowerSeries.derivative (R := ℚ) h",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It asserts that an integer-coefficient solution exists",
+      "id": "integer-existence",
+      "lean_fragment": "(∃ (a : ℕ → ℤ) (h : PowerSeries ℚ), A396846GeneratingEquation (fun n => (a n : ℚ)) h) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every normalized rational solution has the stated residues, by identifying each positive-index coefficient with an integer.",
+      "id": "universal-integrality",
+      "lean_fragment": "∀ (b : ℕ → ℚ) (h : PowerSeries ℚ), A396846GeneratingEquation b h →\n    ∀ n : ℕ, 1 ≤ n → ∃ z : ℤ, b n = (z : ℚ) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that the residues of $a(n)$ modulo $8$ repeat in the order $1,7,5,7$ starting at $n=1$. In other words, for every $n\\ge 1$,\n\n$$\na(n)\\equiv\n\\begin{cases}\n1 & \\text{if } n\\equiv 1\\pmod{4},\\\\\n7 & \\text{if } n\\equiv 2\\pmod{4},\\\\\n5 & \\text{if } n\\equiv 3\\pmod{4},\\\\\n7 & \\text{if } n\\equiv 0\\pmod{4}\n\\end{cases}\n\\pmod{8}.\n$$",
+      "id": "residue-classes",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n → ∃ z : ℤ, b n = (z : ℚ) ∧\n      (n % 4 = 1 → z % 8 = 1) ∧ (n % 4 = 2 → z % 8 = 7) ∧\n      (n % 4 = 3 → z % 8 = 5) ∧ (n % 4 = 0 → z % 8 = 7)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-480e1a2bb2dbbf828352b55ff25aa29312db809f",
+  "reading": {
+    "en": {
+      "contribution": "The target makes existence explicit for the normalized generating equation and gives the complete modulo-eight classification for every rational solution. Lean encodes the equation in its equivalent derivative form.",
+      "credit": "The conjecture is attributed to Paul D. Hanna’s OEIS A396846 entry, dated 24 June 2026 on the entry byline. The fixed TrureTuring development proves the residue pattern and the link to the defining equation.",
+      "motivation": "A formal logarithmic equation determines the integer coefficients of OEIS A396846. The conjecture predicts their residues from the index modulo four.",
+      "statement": "Let $a(n)$ be the integer sequence OEIS A396846 determined by the formal generating equation\n\n$$\n\\sum_{n\\ge 1}\\frac{a(n)}{n}x^n\n=\\log\\!\\left(1+x+\\sum_{n\\ge 2}\\frac{4n}{4n^2-1}\\,a(n)x^n\\right).\n$$\n\nProve that the residues of $a(n)$ modulo $8$ repeat in the order $1,7,5,7$ starting at $n=1$. In other words, for every $n\\ge 1$,\n\n$$\na(n)\\equiv\n\\begin{cases}\n1 & \\text{if } n\\equiv 1\\pmod{4},\\\\\n7 & \\text{if } n\\equiv 2\\pmod{4},\\\\\n5 & \\text{if } n\\equiv 3\\pmod{4},\\\\\n7 & \\text{if } n\\equiv 0\\pmod{4}\n\\end{cases}\n\\pmod{8}.\n$$",
+      "title": "Hanna’s modulo 8 conjecture for the logarithmic coefficients of OEIS A396846"
+    },
+    "zh": {
+      "contribution": "Lean 目标显式断言正规化生成方程存在整数系数解，并对每个有理系数解给出完整的模八余类。目标用等价的形式导数恒等式表示生成方程。",
+      "credit": "猜想归于 Paul D. Hanna 的 OEIS A396846 条目，条目署期为 2026 年 6 月 24 日。固定版本的 TrureTuring 证明余数规律，并把构造的数列与原文生成方程对应起来。",
+      "motivation": "OEIS A396846 的整数数列由一个形式对数方程确定。猜想用正下标模四的余数描述对应数列项模八的余数。",
+      "statement": "设 $a(n)$ 为由下列形式生成方程确定的整数数列 OEIS A396846。\n\n$$\n\\sum_{n\\ge 1}\\frac{a(n)}{n}x^n\n=\\log\\!\\left(1+x+\\sum_{n\\ge 2}\\frac{4n}{4n^2-1}\\,a(n)x^n\\right).\n$$\n\n证明从 $n=1$ 开始，$a(n)$ 模 $8$ 的余数按 $1,7,5,7$ 循环。也就是说，对每个 $n\\ge 1$，下列同余成立。\n\n$$\na(n)\\equiv\n\\begin{cases}\n1 & n\\equiv 1\\pmod{4},\\\\\n7 & n\\equiv 2\\pmod{4},\\\\\n5 & n\\equiv 3\\pmod{4},\\\\\n7 & n\\equiv 0\\pmod{4}\n\\end{cases}\n\\pmod{8}.\n$$",
+      "title": "Hanna 关于 OEIS A396846 对数生成函数系数的模 8 猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-121708-E1D8-HannaA396846LogarithmicCoefficientsModEight",
+  "review_scope": {
+    "boundary_cases": "Degree zero is padding. The first coefficient is one and the linear coefficient of H is prescribed separately. The higher coefficient rule begins at two and the congruence begins at one.",
+    "correspondence": {
+      "conclusion": "An integer solution exists. For every normalized rational solution and every positive index, the corresponding coefficient equals an integer with the stated residue.",
+      "correspondence": "BH = xH′ is equivalent to the stated formal logarithm identity over ℚ. H has constant term one and the compared logarithmic series have constant term zero. The fixed uniqueness theorem identifies the coefficients.",
+      "definitions": "Lean represents B by PowerSeries.mk b and the logarithm argument H by h. The coefficient conditions on h match the displayed powers and rational factor.",
+      "hypotheses": "The power series are formal over ℚ. The sequence begins at one. Lean pads degree zero, fixes b(1)=1, fixes the first two coefficients of h and gives the source formula at each higher degree.",
+      "reviewer": "site-review-zV8tyL5EMPGu9S1900P3pu2ZmQZW7BFB0x4X4qq-MOM",
+      "scope": "The second COMMENTS item is the only conjecture registered here. The first modulo-three conjecture and the observation on a normalized limit are independent.",
+      "source_statement": "OEIS A396846 COMMENTS, second conjecture. The block 1, 7, 5, 7 repeats modulo eight for every n ≥ 1. NAME and FORMULA (1) define the sequence."
+    },
+    "dependencies": "The target imports Mathlib for formal power series and derivatives. The proof candidate uses the pinned TrureTuring declarations for existence, coefficient shape, rational uniqueness and all four residue conditions.",
+    "domains": "Natural degrees index the coefficient function, rational coefficients interpret the generating equation and integer coefficients are used for residues modulo eight.",
+    "nonvacuity": "The explicit integer existence conjunct and the fixed upstream witness provide an instance of the rational antecedent. All four classes occur at positive indices.",
+    "preparer": "site-publication-480e1a2bb2dbbf828352b55ff25aa29312db809f",
+    "reviewer": "site-review-zV8tyL5EMPGu9S1900P3pu2ZmQZW7BFB0x4X4qq-MOM",
+    "source_sha256": "10c4cb1d5ec57a59006d11a10c0cc3b90a1f7abe01756a499d69bdeb9060417d",
+    "target_digest": "53a5d3d4634aa8da27a174aa8a77376f574af34600554e2137e826513376f53c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A396846, COMMENTS, second conjecture (“Conjecture: a(n) == [1,7,5,7] repeating (mod 8) for n >= 1.”). The defining series is in NAME and FORMULA (1).",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna is credited with the conjecture in OEIS A396846. The cited TrureTuring formalization identifies the coefficients of the OEIS generating equation and proves the modulo 8 pattern at every positive index.",
+    "revision": "480e1a2bb2dbbf828352b55ff25aa29312db809f",
+    "sha256": "10c4cb1d5ec57a59006d11a10c0cc3b90a1f7abe01756a499d69bdeb9060417d"
+  },
+  "source_digest": "10c4cb1d5ec57a59006d11a10c0cc3b90a1f7abe01756a499d69bdeb9060417d",
+  "sources": {
+    "README.md": {
+      "sha256": "10c4cb1d5ec57a59006d11a10c0cc3b90a1f7abe01756a499d69bdeb9060417d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The logarithmic generating equation for A396846 in derivative form over ℚ.\nThe argument of the logarithm has coefficients 1 in degrees 0 and 1. -/\ndef A396846GeneratingEquation (b : ℕ → ℚ) (h : PowerSeries ℚ) : Prop :=\n  b 0 = 0 ∧ b 1 = 1 ∧\n  PowerSeries.coeff 0 h = 1 ∧ PowerSeries.coeff 1 h = 1 ∧\n  (∀ n : ℕ, 2 ≤ n → PowerSeries.coeff n h =\n    (4 * n : ℚ) / (4 * (n : ℚ) ^ 2 - 1) * b n) ∧\n  PowerSeries.mk b * h = PowerSeries.X * PowerSeries.derivative (R := ℚ) h\n\ndef wishpool_target_prop : Prop :=\n  (∃ (a : ℕ → ℤ) (h : PowerSeries ℚ), A396846GeneratingEquation (fun n => (a n : ℚ)) h) ∧\n  ∀ (b : ℕ → ℚ) (h : PowerSeries ℚ), A396846GeneratingEquation b h →\n    ∀ n : ℕ, 1 ≤ n → ∃ z : ℤ, b n = (z : ℚ) ∧\n      (n % 4 = 1 → z % 8 = 1) ∧ (n % 4 = 2 → z % 8 = 7) ∧\n      (n % 4 = 3 → z % 8 = 5) ∧ (n % 4 = 0 → z % 8 = 7)\n",
+    "state": "preparing",
+    "target_digest": "53a5d3d4634aa8da27a174aa8a77376f574af34600554e2137e826513376f53c"
+  },
+  "target_id": "proposition"
+}

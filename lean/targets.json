@@ -24,6 +24,30 @@
           "value": "这条猜想仅凭下标模四的余数便确定对应数列项模八的余数。"
         }
       },
+      "review": {
+        "boundary_cases": "Degree zero is padding. The first coefficient is one and the linear coefficient of H is prescribed separately. The higher coefficient rule begins at two and the congruence begins at one.",
+        "correspondence": {
+          "conclusion": "An integer solution exists. For every normalized rational solution and every positive index, the corresponding coefficient equals an integer with the stated residue.",
+          "correspondence": "BH = xH′ is equivalent to the stated formal logarithm identity over ℚ. H has constant term one and the compared logarithmic series have constant term zero. The fixed uniqueness theorem identifies the coefficients.",
+          "definitions": "Lean represents B by PowerSeries.mk b and the logarithm argument H by h. The coefficient conditions on h match the displayed powers and rational factor.",
+          "hypotheses": "The power series are formal over ℚ. The sequence begins at one. Lean pads degree zero, fixes b(1)=1, fixes the first two coefficients of h and gives the source formula at each higher degree.",
+          "reviewer": "site-review-zV8tyL5EMPGu9S1900P3pu2ZmQZW7BFB0x4X4qq-MOM",
+          "scope": "The second COMMENTS item is the only conjecture registered here. The first modulo-three conjecture and the observation on a normalized limit are independent.",
+          "source_statement": "OEIS A396846 COMMENTS, second conjecture. The block 1, 7, 5, 7 repeats modulo eight for every n ≥ 1. NAME and FORMULA (1) define the sequence."
+        },
+        "dependencies": "The target imports Mathlib for formal power series and derivatives. The proof candidate uses the pinned TrureTuring declarations for existence, coefficient shape, rational uniqueness and all four residue conditions.",
+        "domains": "Natural degrees index the coefficient function, rational coefficients interpret the generating equation and integer coefficients are used for residues modulo eight.",
+        "evidence": {
+          "audit_sha256": "a9ac5f74d0450213fd4bdf7f759c1a923b1a898368ccc458e1cf05ebe1e50891",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3359daa0fed2ac14798acfe2d9d39cb2c874bfe5bf3ba1d27342464a31efee81"
+        },
+        "nonvacuity": "The explicit integer existence conjunct and the fixed upstream witness provide an instance of the rational antecedent. All four classes occur at positive indices.",
+        "preparer": "site-publication-480e1a2bb2dbbf828352b55ff25aa29312db809f",
+        "reviewer": "site-review-zV8tyL5EMPGu9S1900P3pu2ZmQZW7BFB0x4X4qq-MOM",
+        "source_sha256": "10c4cb1d5ec57a59006d11a10c0cc3b90a1f7abe01756a499d69bdeb9060417d",
+        "target_digest": "53a5d3d4634aa8da27a174aa8a77376f574af34600554e2137e826513376f53c"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "480e1a2bb2dbbf828352b55ff25aa29312db809f",
         "sha256": "10c4cb1d5ec57a59006d11a10c0cc3b90a1f7abe01756a499d69bdeb9060417d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "53a5d3d4634aa8da27a174aa8a77376f574af34600554e2137e826513376f53c"
     }
   }
