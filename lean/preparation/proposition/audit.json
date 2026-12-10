@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Degree zero is a padding convention. Degree one is the genuine first coefficient, and neither falls under the higher-degree rule for H.",
+      "clause": "normalization",
+      "conclusion": "These are normalization conditions on the generating equation, used by both the existence and universal conclusions.",
+      "definitions": "The source uses formal powers of x with rational coefficients after division by the positive index. Lean uses PowerSeries ℚ.",
+      "dependencies": "The integer-to-rational embedding restricts the witness branch to integer coefficients. The equation is formal over ℚ at every degree.",
+      "hypotheses": "The source OFFSET starts at one and FORMULA (3) gives a(1)=1. Lean fixes b 1 = 1 and extends the coefficient function by b 0 = 0.",
+      "nonvacuity": "The source sequence starts with one. The archived integer witness a satisfies both initial equalities after casting.",
+      "quantifiers": "The Lean coefficient function has all natural degrees, and the mathematical sequence starts at degree one.",
+      "scope_and_credit": "OFFSET, FORMULA (3), and EXAMPLE belong to Hanna’s OEIS entry. The explicit degree-zero convention belongs to the Lean encoding.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant and linear coefficients are both one. The formula for n ≥ 2 does not determine those two coefficients.",
+      "clause": "logarithm-argument",
+      "conclusion": "The Lean coefficient conditions encode the entire argument of the formal logarithm, including its leading sum 1+x.",
+      "definitions": "H has coefficient one in degrees zero and one, and coefficient (4n)/(4n²−1) times b(n) in every higher degree.",
+      "dependencies": "The OEIS NAME and FORMULA (1) give the shape. TrureTuring’s coeff_H_rat verifies the higher coefficients of the witness.",
+      "hypotheses": "The denominator is nonzero for n ≥ 2, so Lean’s rational division on this range has the source meaning.",
+      "nonvacuity": "The fixed upstream integer H has the prescribed rational coefficient shape after casting, by coeff_H_rat.",
+      "quantifiers": "The inner sum starts at n = 2. The Lean coefficient formula covers every natural n with 2 ≤ n.",
+      "scope_and_credit": "Hanna’s OEIS entry supplies the definition. The different congruence and limit comments do not enter the definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The factor x gives the Euler derivative. The common zero constant term fixes the constant left undetermined by differentiation.",
+      "clause": "formal-identity",
+      "conclusion": "Differentiation gives BH = xH′. Conversely, equality of the Euler derivatives recovers the original identity because the constant terms are zero and each positive degree is invertible in ℚ.",
+      "definitions": "PowerSeries.mk b is B and h is H. For the given left series L, xL′ = B. Formal differentiation gives (log H)′ = H′/H.",
+      "dependencies": "The equivalence uses characteristic zero, formal differentiation and invertibility of a series with constant coefficient one.",
+      "hypotheses": "H has constant coefficient one, so it is invertible. Both L and the formal logarithm of H have constant coefficient zero over ℚ.",
+      "nonvacuity": "The fixed log_derivative_identity supplies the witness equality after its coefficients and derivative are mapped to ℚ.",
+      "quantifiers": "This is an equality of formal series, so it applies to all coefficients without evaluating x.",
+      "scope_and_credit": "Hanna’s entry gives the logarithmic equation. The equivalent derivative representation is the one used by Lean and the fixed TrureTuring module.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The integer witness contains the fixed degree-zero padding and the true coefficient at degree one. The congruence concerns positive degrees only.",
+      "clause": "integer-existence",
+      "conclusion": "Existence is an explicit first conjunct, making the integer sequence named in the frozen statement available for the residue problem.",
+      "definitions": "The function has type ℕ → ℤ. Its values are embedded in ℚ for A396846GeneratingEquation together with the rational power series h.",
+      "dependencies": "The candidate uses coeff_H_rat and log_derivative_identity for the witness and transports the latter across the coefficient map.",
+      "hypotheses": "The witness satisfies both initial values of b, both initial coefficients of h, its higher coefficient conditions and the derivative identity.",
+      "nonvacuity": "Solution.lean takes the upstream a and the image of H under Int.castRingHom ℚ, supplying a normalized solution for the universal antecedent.",
+      "quantifiers": "The existential conjunct asks for one integer-valued coefficient function and one rational series satisfying the full normalized equation.",
+      "scope_and_credit": "The source presents the integer sequence, and the target makes its existence explicit. The construction cited for the witness is credited to TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The implication includes n = 1. The value at n = 0 is fixed in the generating equation but outside the residue conclusion.",
+      "clause": "universal-integrality",
+      "conclusion": "Every positive coefficient of every normalized rational solution equals the image of an integer to which the residue constraints apply.",
+      "definitions": "For the given index, b n = (z : ℚ) identifies the coefficient with an integer z before taking residues.",
+      "dependencies": "Solution.lean invokes generating_unique with exactly the normalizations, shape and identity and uses the integer a n as z.",
+      "hypotheses": "The only premise for the rational pair is A396846GeneratingEquation. Integer-valuedness is not assumed for b.",
+      "nonvacuity": "The first conjunct supplies a pair realizing the premise. The fixed generating_unique identifies the coefficients of every normalized pair.",
+      "quantifiers": "The Lean implication covers every rational function b and series h satisfying the equation and every positive natural index n.",
+      "scope_and_credit": "The fixed rational uniqueness connects this universal formulation to the single sequence of Hanna’s entry. The uniqueness proof is credited to TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first term has residue one. The zero index class first occurs among positive indices at four.",
+      "clause": "residue-classes",
+      "conclusion": "Index classes 1, 2, 3 and 0 imply coefficient residues 1, 7, 5 and 7 respectively, in the forward direction asserted by the source.",
+      "definitions": "Lean uses n % 4 on naturals and z % 8 on integers. The positive modulus eight gives the canonical remainder of the integer coefficient.",
+      "dependencies": "The fixed hanna_conjecture gives all four implications for each positive index after generating_unique identifies the coefficient.",
+      "hypotheses": "The positive index condition and the normalized generating equation are the premises for the claimed residue pattern.",
+      "nonvacuity": "The given first coefficients 1, 15, 805 and 75663 exhibit the initial block. The first Lean conjunct supplies an actual sequence.",
+      "quantifiers": "The assertion covers every positive natural n. The four antecedents exhaust the index classes modulo four.",
+      "scope_and_credit": "This is Hanna’s second COMMENTS conjecture in A396846. The mod-three conjecture and the possible normalized limit are independently recordable.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3359daa0fed2ac14798acfe2d9d39cb2c874bfe5bf3ba1d27342464a31efee81",
+  "repository": "lean4human/L4H-20261210-121708-E1D8-HannaA396846LogarithmicCoefficientsModEight",
+  "reviewer_operation": "site-review-zV8tyL5EMPGu9S1900P3pu2ZmQZW7BFB0x4X4qq-MOM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and OEIS NAME, OFFSET, FORMULA (1), FORMULA (3), EXAMPLE and the second COMMENTS conjecture match the normalized logarithmic equation and the entire positive-index modulo-eight pattern. Six exact pairs of frozen README and Target.lean excerpts account for normalization, the coefficients of the logarithm argument, formal differentiation, integer existence, universal rational-solution integrality, and all four index residue classes. The modulo-three conjecture and distinct normalized limit are documented separately.",
+  "source_digest": "10c4cb1d5ec57a59006d11a10c0cc3b90a1f7abe01756a499d69bdeb9060417d",
+  "target_id": "proposition"
+}
